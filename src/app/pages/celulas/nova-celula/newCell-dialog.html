@@ -1,0 +1,114 @@
+<h2 mat-dialog-title>Cadastrar Nova Célula</h2>
+
+<form [formGroup]="form" class="form-container">
+
+<mat-dialog-content>
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title></mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="nome" oninput="this.value = this.value.toUpperCase()">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Dia</mat-label>
+            <mat-select formControlName="dia_semana">
+              @for (dia_semana of schedulesArr; track dia_semana) {
+                <mat-option [value]="dia_semana">{{ dia_semana }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('dia_semana')?.hasError('required')) {
+              <mat-error>O dia da semana é obrigatório</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Horário</mat-label>
+            <input matInput type="time" formControlName="horario">
+          </mat-form-field>
+
+          <div formGroupName="area">
+          <mat-form-field appearance="outline">
+            <mat-label>Área</mat-label>
+            <mat-select formControlName="_id">
+              @for (area of areas; track area) {
+                <mat-option [value]="area._id">{{ area.nome }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('tipo')?.hasError('required')) {
+              <mat-error>O tipo é obrigatório</mat-error>
+            }
+          </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="tipo">
+              @for (tipo of tiposArr; track tipo) {
+                <mat-option [value]="tipo">{{ tipo }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('tipo')?.hasError('required')) {
+              <mat-error>O tipo é obrigatório</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div formGroupName="address" class="address-section">
+          <h3>Endereço</h3>
+
+          <mat-form-field appearance="outline">
+            <mat-label>CEP</mat-label>
+            <input matInput formControlName="cep" (blur)="buscarCep()" placeholder="Ex: 81630180">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Estado</mat-label>
+              <input matInput formControlName="state">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Cidade</mat-label>
+              <input matInput formControlName="city">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rua</mat-label>
+            <input matInput formControlName="street">
+          </mat-form-field>
+
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Bairro</mat-label>
+              <input matInput formControlName="neighborhood">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Complemento / Detalhe</mat-label>
+              <input matInput formControlName="detail">
+            </mat-form-field>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+
+      </mat-card-actions>
+    </mat-card>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-flat-button color="primary" type="submit" (click)="onSubmit()">
+    REGISTRAR
+  </button>
+</mat-dialog-actions>
+
+</form>
