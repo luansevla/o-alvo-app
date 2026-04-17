@@ -1,0 +1,30 @@
+<h4 mat-dialog-title>{{ detailCell.nome }}</h4>
+<mat-dialog-content>
+  <mat-list>
+    <mat-list-item>
+      <span matListItemTitle>REDE {{ detailCell.area?.nome }}</span>
+    </mat-list-item>
+    <mat-divider></mat-divider>
+    <mat-list-item>
+      <span matListItemTitle>Líderes</span>
+      <span matListItemLine>{{ detailCell.lideres?.join(', ') || 'Não definido' }}</span>
+    </mat-list-item>
+    <mat-list-item>
+      <span matListItemTitle>Dia e Horário</span>
+      <span>{{ detailCell.dia_semana }} às {{ detailCell.horario }}</span>
+    </mat-list-item>
+    <mat-list-item>
+      <span matListItemTitle>Tipo da Célula</span>
+      {{ detailCell.tipo }}
+    </mat-list-item>
+    <mat-list-item>
+      <span matListItemTitle>Endereço</span>
+      <span matListItemLine>{{ detailCell.address?.street }}, {{ detailCell.address?.detail }}</span>
+      <span matListItemLine>{{ detailCell.address?.neighborhood }},
+      {{ detailCell.address?.city }}-{{ detailCell.address?.state }}</span>
+    </mat-list-item>
+  </mat-list>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton mat-dialog-close>Fechar</button>
+</mat-dialog-actions>

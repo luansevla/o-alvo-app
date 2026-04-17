@@ -28,58 +28,18 @@
 
       <ng-container matColumnDef="nome">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> &nbsp; Nome </th>
-        <td mat-cell *matCellDef="let row"> &nbsp; <strong>{{row.nome}}</strong> </td>
+        <td mat-cell *matCellDef="let row" (click)="openDetailDialog(row)"> &nbsp; <strong>{{row.nome}}</strong> </td>
       </ng-container>
 
       <ng-container matColumnDef="area">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> &nbsp; Área </th>
-        <td mat-cell *matCellDef="let row"> {{row.area?.nome}} </td>
+        <td mat-cell *matCellDef="let row" (click)="openDetailDialog(row)"> {{row.area?.nome}} </td>
       </ng-container>
 
       <ng-container matColumnDef="tipo">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> &nbsp; Tipo </th>
-        <td mat-cell *matCellDef="let row">
+        <td mat-cell *matCellDef="let row" (click)="openDetailDialog(row)">
           <span class="badge-tipo">{{row.tipo}}</span>
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="expandedDetail">
-        <td mat-cell *matCellDef="let element" [attr.colspan]="20">
-          <div class="element-detail"
-               [@detailExpand]="element === expandedElement ? 'expanded' : 'collapsed'">
-
-            <div class="detail-inner-content">
-              <mat-card appearance="outlined" class="detail-card">
-                <mat-card-content>
-                  <div class="info-grid">
-                    <div class="info-item">
-                      <mat-icon color="primary">person</mat-icon>
-                      <div>
-                        <label>Líderes</label>
-                        <p>{{ element.lideres?.join(', ') || 'Não definido' }}</p>
-                      </div>
-                    </div>
-
-                    <div class="info-item">
-                      <mat-icon color="primary">calendar_today</mat-icon>
-                      <div>
-                        <label>Cronograma</label>
-                        <p>{{ element.dia_semana }} às {{ element.horario }}</p>
-                      </div>
-                    </div>
-
-                    <div class="info-item">
-                      <mat-icon color="primary">location_on</mat-icon>
-                      <div>
-                        <label>Endereço</label>
-                        <p>{{ element.address?.street }}, {{ element.address?.neighborhood }} - {{ element.address?.city }}</p>
-                      </div>
-                    </div>
-                  </div>
-                </mat-card-content>
-              </mat-card>
-            </div>
-          </div>
         </td>
       </ng-container>
 
@@ -90,8 +50,6 @@
           [class.expanded-row]="expandedElement === element"
           (click)="expandedElement = expandedElement === element ? null : element">
       </tr>
-
-      <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
 
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="displayedColumns.length">

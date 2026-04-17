@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   inject,
@@ -43,6 +44,7 @@ import { Area } from '../../core/models/area.model';
 import { AreaService } from '../../core/services/area.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Subject, throttleTime } from 'rxjs';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-celulas',
@@ -53,8 +55,8 @@ import { Subject, throttleTime } from 'rxjs';
     ReactiveFormsModule,
     MatExpansionModule,
     MatMenuModule,
-    TitleCasePipe,
     MatProgressSpinnerModule,
+    MatListModule
   ],
   templateUrl: './celulas.html',
   styleUrl: './celulas.scss',
@@ -81,13 +83,9 @@ export class Celulas implements OnInit, AfterViewInit {
   @ViewChild(MatSort) sort!: MatSort;
 
   constructor() {
-    this.refreshClick$
-      .pipe(
-        throttleTime(3000),
-      )
-      .subscribe(() => {
-        this.loadCells();
-      });
+    this.refreshClick$.pipe(throttleTime(3000)).subscribe(() => {
+      this.loadCells();
+    });
   }
 
   ngOnInit(): void {
@@ -119,9 +117,8 @@ export class Celulas implements OnInit, AfterViewInit {
       },
       complete: () => {
         this.isLoading.set(false);
-        this.snackBar.open('Lista atualizada com sucesso!', 'Fechar', {duration: 2000});
-      }
-
+        this.snackBar.open('Lista atualizada com sucesso!', 'Fechar', { duration: 2000 });
+      },
     });
   }
 
@@ -159,8 +156,16 @@ export class Celulas implements OnInit, AfterViewInit {
     this.router.navigate(['/cells/detalhes', cell._id]);
   }
 
+  openDetailDialog(cell: Cell) {
+    this.dialog.open(CellDetailDialog, {
+      data: { cell },
+      height: '500px',
+      width: '500px',
+    });
+  }
+
   openDialog(): void {
-    const dialogRef = this.dialog.open(DialogOverviewExampleDialog, {
+    const dialogRef = this.dialog.open(CreateCellDialog, {
       data: { name: this.name(), animal: this.cellName() },
       height: '700px',
       width: '500px',
@@ -191,8 +196,8 @@ export class Celulas implements OnInit, AfterViewInit {
     ReactiveFormsModule,
   ],
 })
-export class DialogOverviewExampleDialog {
-  readonly dialogRef = inject(MatDialogRef<DialogOverviewExampleDialog>);
+export class CreateCellDialog {
+  readonly dialogRef = inject(MatDialogRef<CreateCellDialog>);
   readonly data = inject<Cell>(MAT_DIALOG_DATA);
   area: Area = new Area();
   areas: Area[] = [];
@@ -312,5 +317,21 @@ export class DialogOverviewExampleDialog {
         },
       });
     }
+  }
+}
+@Component({
+  selector: 'cellDetail-dialog',
+  templateUrl: './detalhes-celula/cellDetail-dialog.html',
+  styleUrls: ['./celulas.scss'],
+  imports: [MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose, MatButtonModule, MatListModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CellDetailDialog implements OnInit {
+  readonly dialogRef = inject(MatDialogRef<CellDetailDialog>);
+  readonly data = inject<any>(MAT_DIALOG_DATA);
+  detailCell: Cell = new Cell();
+
+  ngOnInit() {
+    this.detailCell = this.data.cell;
   }
 }
