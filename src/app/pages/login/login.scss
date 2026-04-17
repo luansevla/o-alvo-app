@@ -1,0 +1,39 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f5f5f5; // Ou a cor do seu tema
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.text-center {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.subscribe-link {
+  color: #0052cc;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}

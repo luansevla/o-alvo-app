@@ -1,0 +1,91 @@
+// Cores Modernas
+$royal-blue: #0052cc; // Azul Royal estilo Atlassian/React
+$light-blue: #ebf2ff;
+$dark-blue: #0747a6;
+
+.stepper-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); // Sombra suave
+
+  @media (max-width: 600px) {
+    margin: 10px;
+    padding: 10px;
+  }
+}
+
+// Botões com Estilo Moderno
+.btn-royal {
+  background-color: $royal-blue !important;
+  color: white !important;
+  border-radius: 6px !important;
+  padding: 8px 24px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $dark-blue !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 82, 204, 0.3);
+  }
+}
+
+.btn-secondary {
+  color: $royal-blue !important;
+  background: transparent !important;
+  border: 1px solid $royal-blue !important;
+  border-radius: 6px !important;
+}
+
+// Customização do Stepper para parecer mais React/Moderno
+::ng-deep .mat-step-header .mat-step-icon-selected {
+  background-color: $royal-blue !important;
+}
+
+::ng-deep .mat-horizontal-stepper-content {
+  transition: transform 0.5s cubic-bezier(0.35, 0, 0.25, 1); // Efeito Slide
+}
+
+.full-width {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 0;
+
+  .row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  .col-8 { flex: 8; }
+  .col-4 { flex: 4; }
+
+  .full-width { width: 100%; }
+}
+
+.icon-royal {
+  margin-right: 12px;
+  color: #0052cc;
+  font-size: 1.1rem;
+}
+
+// Estilo para inputs desabilitados (campos preenchidos pela API)
+::ng-deep .mat-form-field-disabled {
+  background-color: #f4f5f7;
+  border-radius: 4px;
+}
+

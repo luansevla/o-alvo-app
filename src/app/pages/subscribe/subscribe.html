@@ -1,0 +1,153 @@
+<div class="stepper-container">
+  <h2 style="color: #172b4d; font-weight: 600; margin-left: 24px;">Novo Cadastro</h2>
+
+  <mat-horizontal-stepper [linear]="true" #stepper>
+
+    <mat-step [stepControl]="firstFormGroup">
+      <ng-template matStepLabel>
+        <fa-icon [icon]="faUser" class="mr-2"></fa-icon>
+      </ng-template>
+
+      <form [formGroup]="firstFormGroup" class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome Completo</mat-label>
+          <input matInput formControlName="name" [required]="true" oninput="this.value = this.value.toUpperCase()">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" [required]="true" oninput="this.value = this.value.toLowerCase()">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label> Data de Nascimento</mat-label>
+          <input matInput type="date" formControlName="nascimento" [required]="true">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label> Contato (WhatsApp)</mat-label>
+          <input matInput type="phone" mask="(00) 00000-0000" formControlName="contato" [required]="true">
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button class="btn-royal" matStepperNext>
+            Próximo <fa-icon [icon]="faNext" style="margin-left: 8px;"></fa-icon>
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="secondFormGroup">
+      <ng-template matStepLabel>
+        <fa-icon [icon]="faAddressCard" class="mr-2"></fa-icon>
+      </ng-template>
+      <form [formGroup]="secondFormGroup" class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>CEP</mat-label>
+          <input
+            matInput
+            formControlName="cep"
+            mask="00000-000"
+            (blur)="consultaCep()"
+            placeholder="00000-000">
+
+
+
+          @if (loadingCep) {
+            <mat-spinner matSuffix [diameter]="20" style="margin-right: 15px"></mat-spinner>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-8">
+          <mat-label>Logradouro</mat-label>
+          <input matInput formControlName="logradouro" oninput="this.value = this.value.toUpperCase()">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-8">
+          <mat-label>Complemento</mat-label>
+          <input matInput formControlName="detail">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-8">
+          <mat-label>Região</mat-label>
+          <input matInput formControlName="bairro">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-8">
+          <mat-label>Cidade</mat-label>
+          <input matInput formControlName="cidade">
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-button class="btn-secondary" matStepperPrevious>Voltar</button>
+          <button mat-flat-button class="btn-royal" matStepperNext>Próximo</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="thirdFormGroup">
+      <ng-template matStepLabel>Concluir</ng-template>
+      <form [formGroup]="thirdFormGroup" class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Selecione a Área</mat-label>
+          <mat-select formControlName="area">
+            <mat-option>-- Selecione uma opção --</mat-option>
+
+            @for (area of areas; track area._id) {
+              <mat-option [value]="area._id">
+                {{ area.nome }}
+              </mat-option>
+            }
+          </mat-select>
+
+          @if (thirdFormGroup.get('area')?.hasError('required')) {
+            <mat-error>A área é obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-8">
+          <mat-label>CPF</mat-label>
+          <input matInput formControlName="document" mask="000.000.000-00">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Crie uma Senha</mat-label>
+          <input matInput
+                 [type]="hidePassword ? 'password' : 'text'"
+                 formControlName="senha"
+                 placeholder="Mínimo 6 caracteres">
+          <button mat-icon-button matSuffix
+                  (click)="hidePassword = !hidePassword"
+                  [attr.aria-label]="'Hide password'"
+                  [attr.aria-pressed]="hidePassword"
+                  type="button"> <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (thirdFormGroup.get('senha')?.hasError('required')) {
+            <mat-error>A senha é obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="full-width" style="margin-bottom: 20px;">
+          <mat-checkbox formControlName="acordo" color="primary">
+            Eu li e aceito os <a href="termos" target="_blank" >Termos de Uso</a>
+          </mat-checkbox>
+          @if (thirdFormGroup.get('acordo')?.hasError('required')) {
+            <mat-error style="font-size: 12px; display: block; margin-top: 5px;">
+              Você precisa aceitar os termos para continuar.
+            </mat-error>
+          }
+        </div>
+
+      </form>
+      <div class="final-step text-center">
+        <mat-icon style="font-size: 48px; height: 48px; width: 48px; color: #0052cc;">check_circle</mat-icon>
+        <p>Tudo pronto para cadastrar o usuário!</p>
+        <div class="actions">
+          <button mat-button class="btn-secondary" (click)="stepper.reset()">Reiniciar</button>
+          <button mat-flat-button class="btn-royal" (click)="submit()">Finalizar Cadastro</button>
+        </div>
+      </div>
+    </mat-step>
+
+  </mat-horizontal-stepper>
+</div>

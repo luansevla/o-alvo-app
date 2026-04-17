@@ -1,0 +1,55 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <mat-sidenav #drawer mode="over" class="sidenav">
+    <div class="user-profile">
+      <mat-icon style="font-size: 40px; height: 40px; width: 40px;">account_circle</mat-icon>
+      <h3>{{ loggedUser?.name }}</h3>
+      <p>{{ loggedUser?.email }}</p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-nav-list>
+      <a matButton="outlined" routerLink="/app" class="side-menu" routerLinkActive="active-link" (click)="drawer.close()">
+        <mat-icon>favorite</mat-icon>
+        Início
+      </a>
+
+      <a matButton="outlined" routerLink="meus-dados" class="side-menu" routerLinkActive="active-link" (click)="drawer.close()">
+        <mat-icon matListItemIcon class="material-icons-outlined">badge</mat-icon>
+        Meus Dados
+      </a>
+
+      @if (loggedUser?.accessLevel == 'DIÁCONO' || loggedUser?.accessLevel == 'PASTOR' || loggedUser?.accessLevel == 'ADMIN' || loggedUser?.accessLevel == 'SUPERVISOR' || loggedUser?.accessLevel == 'ASP. DIÁCONO') {
+        <a matButton="outlined" routerLink="celulas" class="side-menu" routerLinkActive="active-link" (click)="drawer.close()">
+          <mat-icon matListItemIcon class="material-icons-outlined">location_searching</mat-icon>
+          Células
+        </a>
+      }
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="logo-centralizada">
+        <img src="logo-white.png" style="width: 40px" alt="O Alvo">
+      </span>
+      <span class="spacer"></span>
+      <button mat-icon-button>
+        <mat-icon>notifications_active</mat-icon>
+      </button>
+      <button mat-icon-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

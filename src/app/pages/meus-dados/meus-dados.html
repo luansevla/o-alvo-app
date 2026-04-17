@@ -1,0 +1,66 @@
+@defer (when user.name) {
+  <mat-toolbar>
+    <span>Meus Dados</span>
+  </mat-toolbar>
+
+  <mat-list>
+    <mat-divider></mat-divider>
+    <mat-list-item>
+      <span matListItemTitle><b>Nome Completo</b></span>
+      <span matListItemLine>{{user?.name}}</span>
+    </mat-list-item>
+    <mat-divider></mat-divider>
+    <mat-list-item>
+      <span matListItemTitle><b>Email</b></span>
+      <span>{{ user?.email }}</span>
+    </mat-list-item>
+    <mat-divider></mat-divider>
+    <mat-list-item>
+      <span matListItemTitle><b>Contato</b></span>
+      {{ user?.contactPhone }}
+    </mat-list-item>
+    <mat-divider></mat-divider>
+  </mat-list>
+
+  <mat-accordion>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> Endereço </mat-panel-title>
+        <mat-panel-description>
+          <mat-icon class="container-end material-icons-outlined">location_on</mat-icon>
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <mat-list>
+        <mat-list-item>
+          <span matListItemTitle>CEP</span>
+          <span matListItemLine>{{user!.address!.cep}}</span>
+        </mat-list-item>
+        <mat-list-item>
+          <span matListItemTitle>Logradouro</span>
+          <span>{{ user!.address!.street }}, {{ user!.address!.detail }}</span>
+        </mat-list-item>
+        <mat-list-item>
+          <span matListItemTitle>Bairro</span>
+          {{ user!.address!.neighborhood }}
+        </mat-list-item>
+      </mat-list>
+
+    </mat-expansion-panel>
+
+    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Células </mat-panel-title>
+        <mat-panel-description>
+          <mat-icon class="container-end container-end material-icons-outlined">diversity_3</mat-icon>
+        </mat-panel-description>
+
+      </mat-expansion-panel-header>
+      <p>I'm visible because I am open</p>
+    </mat-expansion-panel>
+  </mat-accordion>
+}
+@placeholder {
+  <div class="skeleton-loader">Carregando moldura...</div>
+}
+
